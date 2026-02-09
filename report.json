@@ -1,0 +1,74 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "requests",
+      "original_version": "2.25.1",
+      "updated_version": "2.32.5",
+      "reason": "Version 2.25.1 (Feb 2021) is critically outdated and contains known security vulnerabilities (CVE-2023-32681). Updated to latest stable release with comprehensive security patches."
+    },
+    {
+      "id": 2,
+      "package": "pandas",
+      "original_version": "1.5.3",
+      "updated_version": "2.3.3",
+      "reason": "Version 1.5.3 (Nov 2022) is outdated and incompatible with Python 3.14. Updated to latest version with pre-built wheels for Python 3.14 support."
+    },
+    {
+      "id": 3,
+      "package": "numpy",
+      "original_version": "1.21.6",
+      "updated_version": "2.3.2",
+      "reason": "Version 1.21.6 (May 2021) is critically outdated and incompatible with Python 3.14. Updated to latest version with pre-built wheels for Python 3.14 support."
+    },
+    {
+      "id": 4,
+      "package": "pydantic",
+      "original_version": "1.10.7",
+      "updated_version": "2.12.5",
+      "reason": "Version 1.10.7 (Mar 2023) is outdated. Updated to latest stable v2.12.5 with improved performance, enhanced validation features, and Python 3.14 support."
+    },
+    {
+      "id": 5,
+      "package": "typing-extensions",
+      "original_version": "4.3.0",
+      "updated_version": "4.15.0",
+      "reason": "Version 4.3.0 (Mar 2022) is outdated. Updated to match pydantic 2.12.5 requirements with latest type hint support."
+    },
+    {
+      "id": 6,
+      "package": "rich",
+      "original_version": "10.16.2",
+      "updated_version": "13.7.0",
+      "reason": "Version 10.16.2 (Mar 2021) is critically outdated. Updated to latest stable version."
+    },
+    {
+      "id": 7,
+      "package": "loguru",
+      "original_version": "0.5.3",
+      "updated_version": "0.7.2",
+      "reason": "Version 0.5.3 (May 2020) is critically outdated. Updated to latest stable version with bug fixes and improvements."
+    },
+    {
+      "id": 8,
+      "package": "tzdata",
+      "original_version": "2022.1",
+      "updated_version": "2024.1",
+      "reason": "Version 2022.1 (Mar 2022) contains outdated timezone database. Updated to latest version for current timezone information."
+    },
+    {
+      "id": 9,
+      "package": "urllib3",
+      "original_version": "1.26.6",
+      "updated_version": "2.2.0",
+      "reason": "Version 1.26.6 (May 2021) is outdated. Updated to latest v2.x with improved HTTP/2 support and security enhancements."
+    },
+    {
+      "id": 10,
+      "package": "charset-normalizer",
+      "original_version": "2.0.12",
+      "updated_version": "3.3.2",
+      "reason": "Version 2.0.12 (Jan 2022) is outdated. Updated to latest v3.x with improved character encoding detection."
+    }
+  ]
+}

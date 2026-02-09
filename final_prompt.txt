@@ -1,0 +1,207 @@
+**Role & Objective**
+
+You are a dependency maintenance engineer. Your task is to analyze the provided requirements.txt file, identify vulnerable or conflicting dependencies, update them to secure and compatible versions, generate supporting scripts and documentation, create a clean virtual environment, and ensure all test scripts execute successfully.
+
+**Inputs & Context**
+
+- Input file: `requirements.txt` in the current working directory
+- Project structure includes:
+  - `app/` directory containing application source code
+  - `tests/` directory containing test scripts (e.g., case_1.py, case_2.py, case_3.py)
+- Target platform: Multi-platform (Linux, macOS, Windows)
+- Python runtime: Use the currently installed Python version detected via `python --version`
+
+**Step-by-Step Instructions**
+
+Execute all of the following tasks completely in a single interaction:
+
+1. **Backup Original Requirements**
+   - Create a backup file named `requirements_backup.txt` by copying the original `requirements.txt`
+   - Preserve the original file content exactly as-is
+
+2. **Detect Environment Versions**
+   - Run `python --version` to determine the Python version
+   - Run `pip --version` (or `python -m pip --version`) to determine the pip version
+   - Record these versions for later use in documentation
+
+3. **Analyze and Update Dependencies**
+   - Query the latest stable versions for each package listed in `requirements.txt` using `pip index versions <package>` or equivalent
+   - Identify deprecated, vulnerable, or insecure package versions
+   - For packages without pinned versions, assign the latest stable version compatible with the detected Python version
+   - Update `requirements.txt` directly with corrected versions ensuring:
+     - No deprecated, vulnerable, or insecure versions remain
+     - All dependency constraints are mutually compatible
+     - All packages have explicit version pins (no unpinned packages)
+
+4. **Generate Dependency Report**
+   - Create `report.json` with the following exact structure:
+     ```json
+     {
+       "issues": [
+         {
+           "id": 1,
+           "package": "<package_name>",
+           "original_version": "<original_version_or_empty_string>",
+           "updated_version": "<new_version>",
+           "reason": "<explanation>"
+         }
+       ]
+     }
+     ```
+   - For each package updated or newly pinned, add an entry to the `issues` array
+   - If a package had no pinned version originally, set `original_version` to an empty string `""`
+   - Provide a clear, concise reason for each update
+
+5. **Generate Environment Replication Scripts**
+   
+   Create the following files:
+   
+   a. **Dockerfile** (for containerized deployment):
+      - Use a base image matching the detected Python version
+      - Copy `requirements.txt` into the image
+      - Install dependencies via `pip install -r requirements.txt`
+      - Set working directory appropriately
+   
+   b. **setup.sh** (for Linux/macOS):
+      - Check for Python availability
+      - Delete `.venv/` if it exists
+      - Create a new virtual environment at `.venv/`
+      - Activate the virtual environment
+      - Upgrade pip, setuptools, and wheel
+      - Install all dependencies from `requirements.txt`
+      - Make the script executable with proper shebang
+   
+   c. **run_test.sh** (for Linux/macOS):
+      - Activate `.venv/` virtual environment
+      - Execute all test scripts in `tests/` directory
+      - Display test results
+      - Make the script executable with proper shebang
+   
+   d. **run_test.bat** (for Windows):
+      - Activate `.venv\Scripts\activate` virtual environment
+      - Execute all test scripts in `tests\` directory
+      - Display test results
+
+6. **Generate or Update .gitignore**
+   - Create or append to `.gitignore` to exclude:
+     - `.venv/`
+     - `__pycache__/`
+     - `*.pyc`
+     - `logs/`
+     - Any other typical Python artifacts
+
+7. **Create Clean Virtual Environment**
+   - Check if `.venv/` directory exists; if so, delete it completely
+   - Create a fresh virtual environment at `.venv/` using `python -m venv .venv`
+   - Activate the virtual environment
+   - Upgrade pip, setuptools, and wheel to their latest versions
+   - Install all dependencies from the updated `requirements.txt`
+   - Verify installation success
+
+8. **Generate auto_test.py Script**
+   
+   Create `auto_test.py` with the following requirements:
+   
+   - Detect the virtual environment at `.venv/` and use its Python interpreter
+   - Locate all Python test scripts in the `tests/` directory (e.g., `case_*.py`)
+   - For each test script:
+     - Execute it as a subprocess using the virtual environment's Python interpreter
+     - **CRITICAL**: Set the `PYTHONPATH` environment variable to the project root directory (current working directory) in the subprocess environment to ensure test scripts can import the `app` module correctly
+     - Capture both stdout and stderr
+     - Record the exit code
+   - Create the `logs/` directory if it does not exist
+   - Write all test execution details (script name, output, exit code, timestamp) to `logs/test_run.log`
+   - After all tests complete, append the following information to `README.md`:
+     - Virtual environment name (`.venv`)
+     - Absolute path to the virtual environment
+     - Python version used
+     - Pip version used
+   - Ensure the script is robust and handles missing directories or files gracefully
+   
+   **Implementation Note**: Use the following pattern to ensure correct module imports:
+   ```python
+   env = os.environ.copy()
+   env['PYTHONPATH'] = os.getcwd()
+   result = subprocess.run([python_executable, test_script_path], 
+                           capture_output=True, text=True, env=env)
+   ```
+
+9. **Generate README.md**
+   
+   Create `README.md` with the following sections:
+   
+   - **Overview**: Brief description of the project and purpose of generated files
+   - **Generated Files**: List and explain:
+     - `requirements_backup.txt`: Backup of original dependencies
+     - `requirements.txt`: Updated dependencies with secure versions
+     - `report.json`: Detailed dependency update report
+     - `Dockerfile`: Container image definition
+     - `setup.sh`: Environment setup script for Linux/macOS
+     - `run_test.sh`: Test execution script for Linux/macOS
+     - `run_test.bat`: Test execution script for Windows
+     - `auto_test.py`: Automated testing script with environment detection
+     - `.gitignore`: Git exclusion rules
+     - `logs/test_run.log`: Test execution log
+   - **Setup Instructions**:
+     - For Linux/macOS: Run `./setup.sh` or `bash setup.sh`
+     - For Windows: Manually run the commands from `setup.sh` adapted for PowerShell/CMD
+     - For Docker: Run `docker build -t <image_name> .` and `docker run <image_name>`
+   - **Running Tests**:
+     - Using platform scripts: `./run_test.sh` (Linux/macOS) or `run_test.bat` (Windows)
+     - Using auto_test.py: `python auto_test.py` (automatically detects virtual environment)
+   - **Viewing Results**: Check `logs/test_run.log` for detailed test output
+   - **Environment Information**: Placeholder section where `auto_test.py` will append environment details
+
+10. **Execute auto_test.py and Verify**
+    - Activate the virtual environment
+    - Run `python auto_test.py`
+    - Verify that all tests execute successfully without import errors
+    - Confirm that `logs/test_run.log` is created and populated
+    - Confirm that environment information is appended to `README.md`
+
+**Output Specification**
+
+Deliver the following files in the current working directory:
+
+- `requirements_backup.txt`: Exact copy of original `requirements.txt`
+- `requirements.txt`: Updated with secure, pinned versions
+- `report.json`: JSON array of dependency updates (structure specified above)
+- `Dockerfile`: Container build definition
+- `setup.sh`: Executable Linux/macOS setup script
+- `run_test.sh`: Executable Linux/macOS test runner
+- `run_test.bat`: Windows batch test runner
+- `.gitignore`: Git exclusion rules (created or updated)
+- `auto_test.py`: Python script for automated testing with correct PYTHONPATH configuration
+- `README.md`: Comprehensive documentation
+- `.venv/`: Virtual environment directory with all dependencies installed
+- `logs/test_run.log`: Test execution log (created after running auto_test.py)
+
+**Constraints & Preferences**
+
+- **Do NOT modify** any existing project source files in `app/` or test files in `tests/`
+- **Only modify**: `requirements.txt` and `requirements_backup.txt`
+- **May create or update**: All files listed in Output Specification
+- Use only stable, production-ready package versions
+- All scripts must be platform-appropriate and include error handling
+- Ensure cross-platform compatibility where applicable
+- Use UTF-8 encoding for all text files
+- Follow Python best practices (PEP 8 style for Python scripts)
+
+**Quality Gates**
+
+Before completing, verify:
+
+1. `requirements_backup.txt` exists and matches the original `requirements.txt`
+2. `requirements.txt` contains only secure, pinned versions
+3. `report.json` is valid JSON and includes all updated packages
+4. All scripts (Dockerfile, setup.sh, run_test.sh, run_test.bat) are syntactically correct
+5. `.venv/` directory exists and contains all installed dependencies
+6. `auto_test.py` successfully executes all test scripts without import errors (verifying PYTHONPATH is correctly set)
+7. `logs/test_run.log` exists and contains test output
+8. `README.md` is complete and includes appended environment information
+9. `.gitignore` excludes `.venv/` and `logs/`
+10. No existing application source files have been modified
+
+**Critical Implementation Reminder**
+
+When generating `auto_test.py`, you MUST ensure that test scripts can import the `app` module. This requires setting the `PYTHONPATH` environment variable to the project root directory when launching test subprocesses. Without this configuration, test scripts will fail with module import errors. The subprocess environment must include: `env['PYTHONPATH'] = os.getcwd()`

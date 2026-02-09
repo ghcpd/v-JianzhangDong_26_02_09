@@ -1,0 +1,81 @@
+{
+  "issues": [
+    {
+      "id": 1,
+      "package": "requests",
+      "original_version": "2.25.1",
+      "updated_version": "2.32.5",
+      "reason": "Outdated version with known security vulnerabilities; updated to latest stable."
+    },
+    {
+      "id": 2,
+      "package": "pandas",
+      "original_version": "1.5.3",
+      "updated_version": "3.0.0",
+      "reason": "Outdated version; bumped to latest to ensure compatibility with Python 3.14."
+    },
+    {
+      "id": 3,
+      "package": "numpy",
+      "original_version": "1.21.6",
+      "updated_version": "2.4.2",
+      "reason": "Updated for compatibility with pandas 3.0 and Python 3.14."
+    },
+    {
+      "id": 4,
+      "package": "pydantic",
+      "original_version": "1.10.7",
+      "updated_version": "2.12.5",
+      "reason": "Major version bump to latest stable with security and performance improvements."
+    },
+    {
+      "id": 5,
+      "package": "typing-extensions",
+      "original_version": "4.3.0",
+      "updated_version": "4.15.0",
+      "reason": "Updated to latest for full Python 3.14 type support."
+    },
+    {
+      "id": 6,
+      "package": "rich",
+      "original_version": "10.16.2",
+      "updated_version": "14.3.2",
+      "reason": "Updated to latest for security and new features."
+    },
+    {
+      "id": 7,
+      "package": "loguru",
+      "original_version": "0.5.3",
+      "updated_version": "0.7.3",
+      "reason": "Updated to latest stable version."
+    },
+    {
+      "id": 8,
+      "package": "python-dateutil",
+      "original_version": "2.8.2",
+      "updated_version": "2.9.0.post0",
+      "reason": "Updated to latest to maintain compatibility and bug fixes."
+    },
+    {
+      "id": 9,
+      "package": "tzdata",
+      "original_version": "2022.1",
+      "updated_version": "2025.3",
+      "reason": "Updated timezone database to latest release."
+    },
+    {
+      "id": 10,
+      "package": "urllib3",
+      "original_version": "1.26.6",
+      "updated_version": "2.6.3",
+      "reason": "Security fixes and compatibility with requests updates."
+    },
+    {
+      "id": 11,
+      "package": "charset-normalizer",
+      "original_version": "2.0.12",
+      "updated_version": "3.4.4",
+      "reason": "Updated to latest stable version."
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+**Role & Objective**
+
+You are a dependency maintenance engineer. Your task is to analyze the provided requirements.txt file in the current workspace, identify vulnerable or conflicting dependencies, generate a corrected version, set up a reproducible environment, create automated testing infrastructure, and verify that all test cases execute successfully.
+
+**Inputs & Context**
+
+- Input file: requirements.txt in the current working directory
+- Existing project structure with:
+  - app/ directory containing Python source code
+  - tests/ directory containing test scripts (case_1.py, case_2.py, case_3.py, etc.)
+- Target Python version: Detect the currently installed Python version and ensure all dependencies are compatible
+
+**Step-by-Step Instructions**
+
+1. **Backup Original Requirements**
+   - Create a backup of the original requirements.txt named requirements_backup.txt before making any modifications
+
+2. **Environment Detection & Dependency Analysis**
+   - Check the Python and pip versions using appropriate commands
+   - Analyze all packages in requirements.txt for:
+     * Known security vulnerabilities
+     * Deprecated versions
+     * Missing version pins
+     * Compatibility with the detected Python version
+     * Conflicts between dependency constraints
+
+3. **Generate Corrected requirements.txt**
+   - Modify requirements.txt directly with corrected versions ensuring:
+     * No deprecated, vulnerable, or insecure versions remain
+     * All dependency constraints are compatible with each other
+     * Updated versions are stable and compatible with the detected Python version
+     * Every package has a pinned version (no unpinned dependencies)
+     * All dependencies required by test scripts (e.g., pandas, numpy, pydantic) are included with compatible versions
+
+4. **Generate Dependency Change Report**
+   - Create report.json with the following structure for each dependency issue:
+   ```json
+   {
+     "issues": [
+       {
+         "id": 1,
+         "package": "requests",
+         "original_version": "2.22.0",
+         "updated_version": "2.31.0",
+         "reason": "Older version contains known security vulnerabilities."
+       },
+       {
+         "id": 2,
+         "package": "flask",
+         "original_version": "",
+         "updated_version": "2.3.3",
+         "reason": "Version not specified; must be pinned to avoid unexpected upgrades."
+       }
+     ]
+   }
+   ```
+   - If the package in requirements.txt has no pinned version, leave original_version as an empty string
+
+5. **Generate Environment Replication Scripts**
+   - Create Dockerfile for containerized environments
+   - Create setup.sh for Linux/macOS environment setup
+   - Create run_test.sh for Linux/macOS test execution
+   - Create run_test.bat for Windows test execution
+   - All scripts must be executable and include proper error handling
+
+6. **Create Clean Virtual Environment**
+   - If .venv/ directory already exists, delete it completely
+   - Create a new virtual environment at .venv/
+   - Upgrade pip to the latest version within the virtual environment
+   - Install all dependencies from the corrected requirements.txt into .venv/
+   - Create or update .gitignore to exclude .venv/ and logs/ directories
+
+7. **Generate Robust auto_test.py**
+   - Create auto_test.py that:
+     * Uses the .venv/ virtual environment Python interpreter
+     * Discovers and executes all test scripts in the tests/ directory
+     * Handles test execution errors gracefully without crashing
+     * Creates logs/ directory if it doesn't exist
+     * Writes comprehensive test results to logs/test_run.log including:
+       - Timestamp of test run
+       - Python version and pip version
+       - Virtual environment path
+       - Individual test case results (pass/fail with error details)
+       - Summary of total tests, passed tests, and failed tests
+     * Appends environment information to README.md after execution:
+       - Environment name (.venv)
+       - Absolute path to virtual environment
+       - Python version
+       - pip version
+
+8. **Generate Comprehensive README.md**
+   - Create README.md containing:
+     * Overview of all generated files and their purpose
+     * Step-by-step instructions to set up the environment on all platforms
+     * How to run test scripts using run_test.sh (Linux/macOS) or run_test.bat (Windows)
+     * How to use auto_test.py for automatic environment detection and testing
+     * How to check logs in logs/test_run.log
+     * Troubleshooting section for common issues
+
+9. **Execute Tests and Verify Results**
+   - Run auto_test.py using the .venv/ environment
+   - Verify that all test cases (case_1.py, case_2.py, case_3.py) execute successfully
+   - If any test fails due to missing dependencies or version incompatibilities:
+     * Identify the root cause
+     * Update requirements.txt with necessary dependency corrections
+     * Update report.json to reflect the changes
+     * Reinstall dependencies in .venv/
+     * Re-run auto_test.py until all tests pass
+   - Confirm final status: all test cases must pass without errors
+
+**Output Specification**
+
+Generated files (create or update):
+- requirements_backup.txt (exact copy of original requirements.txt)
+- requirements.txt (corrected with pinned, secure, compatible versions)
+- report.json (structured JSON report of all dependency changes)
+- Dockerfile (production-ready container specification)
+- setup.sh (executable bash script for environment setup)
+- run_test.sh (executable bash script for running tests)
+- run_test.bat (executable batch script for Windows test execution)
+- .gitignore (includes .venv/, logs/, __pycache__/, *.pyc, temp_dir/)
+- auto_test.py (robust, error-handling test runner)
+- README.md (comprehensive documentation)
+- logs/test_run.log (detailed test execution log)
+
+**Constraints & Preferences**
+
+- **File Modification Boundaries**: Do not modify any existing project source files in app/ or tests/ directories. Only requirements.txt and requirements_backup.txt may be modified. All other changes must be new file creation.
+- **Python Compatibility**: All selected package versions must have binary wheels available for the detected Python version (avoid source-only distributions that may fail installation).
+- **Dependency Resolution**: If a package is required by test scripts but missing from requirements.txt, add it with an appropriate stable version.
+- **Error Handling**: auto_test.py must be resilient—it should capture and log test failures without crashing, allowing all tests to attempt execution.
+- **Environment Isolation**: The .venv/ virtual environment must be completely isolated and reproducible from scratch.
+- **Cross-Platform Compatibility**: Scripts must work on Linux, macOS, and Windows without modification.
+- **Encoding**: Use UTF-8 encoding for all generated text files.
+
+**Quality Gates**
+
+Before completing the task, verify:
+1. ✓ requirements_backup.txt exists and matches the original requirements.txt exactly
+2. ✓ requirements.txt contains only pinned, secure versions compatible with the detected Python version
+3. ✓ report.json accurately documents all dependency changes with valid JSON structure
+4. ✓ .venv/ exists and contains all installed dependencies
+5. ✓ All platform-specific scripts (Dockerfile, setup.sh, run_test.sh, run_test.bat) are created
+6. ✓ .gitignore excludes .venv/ and logs/
+7. ✓ auto_test.py executes without crashing
+8. ✓ All test cases (case_1.py, case_2.py, case_3.py) pass successfully
+9. ✓ logs/test_run.log contains detailed results of the latest test run
+10. ✓ README.md provides complete setup and usage instructions
+
+**Critical Success Criteria**
+
+The task is complete when:
+- All dependencies are corrected, pinned, and installed in .venv/
+- auto_test.py runs successfully without errors
+- All test cases (case_1.py, case_2.py, case_3.py) execute and pass
+- Complete documentation and replication scripts are generated
+- Test results are logged and environment information is appended to README.md
+
+Execute all steps in sequence, resolving any issues encountered during testing, and confirm that the final state has all test cases passing before completion.
